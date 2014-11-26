@@ -1,30 +1,43 @@
 # Install
-
+For install `ifnode` type command
 ```
 npm install ifnode --save
 ```
 
-#Basic application structure:
+#Application structure
+`ifnode` propose next application structure: 
+
     application_name/
     |
     |-- config/
     |   |   ...
     |   `-- local.js
     |
+    |-- node_modules/
+    |   |   ...
+    |   `-- ifnode/
+    |
     |-- protected/
     |   |-- components/
-    |   |-- migrations/
     |   |-- controllers/
     |       |   ...
     |       `-- ~.js
     |   |-- models/
     |   `-- views/
     |       |   ...
-    |       |-- index
+    |       `-- index
     |
     |-- public/
     |
     `-- app.js
+
+#Configuration file
+Default configuration file:
+
+```
+module.exports = {
+};
+```
 
 # app.js
 
@@ -49,8 +62,12 @@ default alias is first created application
 # API Reference
 ## initialize application config
 ```
-environment: check project config (default: local)
-project_folder (projectFolder): path to project folder (default: folder, where node_modules/ifnode)
+{
+    name: name of application (by name can get instance of application)
+    alias: alias of application (by alias can get instance of application)
+    environment|env: need for associating with configuration file (optional)
+    project_folder|projectFolder: path to project folder (optional. default: application folder path)
+}
 ```
 
 ## app.run([function...])
