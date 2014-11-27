@@ -1,1 +1,1 @@
-Welcome to the ifnode wiki!
+Hello everyone! Go to **[[ifnode|Start]]** introduction!
