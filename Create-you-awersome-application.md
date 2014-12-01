@@ -1,5 +1,6 @@
 1. Create folder for you awesome application:
-    `MacOS / Linux:`
+
+    MacOS / Linux:
     ```
     mkdir awesome_application
     cd awesome_application
