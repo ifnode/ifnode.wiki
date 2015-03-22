@@ -8,7 +8,7 @@ npm install ifnode --save
 `ifnode` propose next application structure: 
 
     application_name/
-    |
+    |-- assets/
     |-- config/
     |   |   ...
     |   `-- local.js
@@ -22,6 +22,7 @@ npm install ifnode --save
     |   |-- controllers/
     |       |   ...
     |       `-- ~.js
+    |   |-- extensions/
     |   |-- models/
     |   `-- views/
     |       |   ...
@@ -30,6 +31,15 @@ npm install ifnode --save
     |-- public/
     |
     `-- app.js
+
+#Load ifnode application
+Server contains 5 parts: extensions, components, models, controllers and views
+
+## Extensions
+    |-- protected/
+    |   |-- extensions/
+
+Independent module
 
 #Configuration file
 Default configuration file:
