@@ -26,30 +26,30 @@ npm install ifnode --save
 `ifnode` предлагает следующую организацию серверного и клиентского кода:
 
 
-application_name/
-|-- assets/
-|-- config/
-|  |  ...
-|  `-- local.[ext]
-|
-|-- node_modules/
-|  |  ...
-|  `-- ifnode/
-|
-|-- protected/
-|  |-- extensions/
-|  |-- components/
-|  |-- models/
-|  |-- controllers/
-|      |  ...
-|      `-- ~.[ext]
-|  `-- views/
-|      |  ...
-|      `-- index.[ext]
-|
-|-- public/
-|
-`-- app.[ext]
+    application_name/
+    |-- assets/
+    |-- config/
+    |  |  ...
+    |  `-- local.[ext]
+    |
+    |-- node_modules/
+    |  |  ...
+    |  `-- ifnode/
+    |
+    |-- protected/
+    |  |-- extensions/
+    |  |-- components/
+    |  |-- models/
+    |  |-- controllers/
+    |      |  ...
+    |      `-- ~.[ext]
+    |  `-- views/
+    |      |  ...
+    |      `-- index.[ext]
+    |
+    |-- public/
+    |
+    `-- app.[ext]
 
 
 Серверная часть не ограничивается языком javascript. Вы можете писать на es6 (babel-node), coffescript, typescript и др.
