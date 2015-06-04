@@ -57,24 +57,21 @@ npm install ifnode --save
 
 # Создание простейшего приложения
 Для этого в корне проекта достаточно создать один файл, содержащий следующий код:
-```
-var ifnode = require("ifnode"),
-app = ifnode();
 
+    var ifnode = require("ifnode"),
+        app = ifnode();
 
-app.run();
-```
+    app.run();
 
 
 Доступ к созданному приложению:
-```
-var app = require("ifnode")();
-```
+
+    var app = require("ifnode")();
 
 
 # Общие сведенья о загрузке компонентов серверной части
 Компоненты серверной части располагаются в папке
-|-- protected/
+    |-- protected/
 и состоят из 5-ти частей в порядке инициализации:
 
 
@@ -87,8 +84,8 @@ var app = require("ifnode")();
 
 # Компоненты приложение ifnode
 ## Extensions
-|-- protected/
-|  |-- extensions/
+    |-- protected/
+    |  |-- extensions/
 
 
 Полный аналог модулям `node_modules/` только для вашего приложения. Написание подчиняется тем же правилам, что и обычный node-модуль.
@@ -96,18 +93,16 @@ extension не зависит от частей приложения, а тол�
 
 
 Доступ к extension в приложении можно получить следующим образом:
-```
-var app = require("ifnode")(),
-module_name = app.require('module_name');
 
-
-module_name.module_method();
-```
+    var app = require("ifnode")(),
+        module_name = app.require('module_name');
+    
+    module_name.module_method();
 
 
 ## Components
-|-- protected/
-|  |-- components/
+    |-- protected/
+    |  |-- components/
 
 
 Components - это зависящий от вашего приложения компонент, который имеет возможность получения некоторой конфигурации при инициализации через файл конфигурации `config/config_file.js`. Так же имеет возможность получения моделей и контроллеров приложения.
@@ -117,69 +112,61 @@ Components - это зависящий от вашего приложения к
 
 
 Конфигурационный файл:
-```
-// config/config_file.js
-
-
-module.exports = {
-components: {
-first_component: {
-key: 'value'
-}
-}
-};
-```
+    
+    // config/config_file.js
+    
+    module.exports = {
+        components: {
+            first_component: {
+                key: 'value'
+            }
+        }
+    };
 
 
 Файл component:
-```
-// components/first_component.js
 
-
-var app = require("ifnode")(),
-first_component = app.Component({
-name: 'first_component'
-});
-
-
-first_component.same_method = function() {
-return this.config.key;
-};
-```
+    // components/first_component.js
+    
+    var app = require("ifnode")(),
+        first_component = app.Component({
+            name: 'first_component'
+        });
+    
+    first_component.same_method = function() {
+        return this.config.key;
+    };
 
 
 Файл контроллера:
-```
-// controllers/main/~.js
 
-
-var app = require("ifnode")(),
-first_component = app.first_component;
-
-
-first_component.same_method(); // вернет 'value'
-```
+    // controllers/main/~.js    
+    
+    var app = require("ifnode")(),
+        first_component = app.first_component;
+    
+    first_component.same_method(); // вернет 'value'
 
 
 ## Models
-|-- protected/
-|  |-- models/
+    |-- protected/
+    |  |-- models/
 
 
 Доступ к данным приложения.
 
 
 ## Controllers
-|-- protected/
-|  |-- controllers/
+    |-- protected/
+    |  |-- controllers/
 
 
 Система роутинга системы.
 
 
 ## Views
-|-- protected/
-|  |-- views/
+    |-- protected/
+    |  |-- views/
 
 
 Страницы приложения. Формат зависит от выбранного препроцессора (по дефолту jade).
