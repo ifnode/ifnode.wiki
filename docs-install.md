@@ -1,4 +1,4 @@
-### [[Docs|docs]] → [[Install|docs/install]]
+### [[Docs|docs]] → Install
 
 ## Requirements
 
