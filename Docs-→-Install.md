@@ -1,3 +1,5 @@
+### [[Docs|docs]] → [[Install|docs/install]]
+
 ## Requirements
 
 You can create you awesome application on
