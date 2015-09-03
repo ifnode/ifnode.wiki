@@ -1,0 +1,22 @@
+## app.js
+
+The simplest web-server:
+
+    var ifnode = require('ifnode'),
+        app = ifnode();
+    
+    app.run();
+    
+`app.js` is main file for create new application for `ifnode`. Here creates application instance.
+
+Example of creating application with options:
+
+    var ifnode = require('ifnode'),
+        app = ifnode({
+            project_folder: __dirname,
+            env: 'local'
+        });
+    
+    app.run();
+
+*Note: Options for ifnode can find [here](/api/ifnode#options)*
