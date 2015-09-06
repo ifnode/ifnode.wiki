@@ -1,30 +1,37 @@
-Model:
+### [[Docs|docs]] → [[API|docs/api]] → [[app|docs/api/app]] → app.Model
 
-    app.Model(model_options: Object [, schema_options: Object])
+Returns `model` instance:
 
-All model`s schemas must be added by plugins
+    app.Model(Object model_options [, Object schema_options])
 
-    model_options:              Options to create model. Specified by model`s schema. Recommended options:
-        .name: String           Name of model
-        .table: String          Name of table (for SQL databases: MySQL, PostgreSQL, etc)
-        .collection: String     Name of collection (for NoSQL databases: mongodb, redis, etc)
-        .columns: Object        Describe table or collection columns (example: mongoose columns)
+All model's schemas must be added by plugins (like [`ifnode-mongoose`](/ifnode/mongoose)).
 
-    schema_options:             Options for build model`s schema. Specified by model`s schema.
-        .db: String             Name of database (from config.db)                                          By default: first in config.db or "virtual" type
-        .alias: String|Array    Aliases of model (in app.models)
+Default schema is `virtual`. Code of `virtual` schema is find [here](/ilfroloff/ifnode/blob/master/plugins/ifnode-virtual/index.js)
+### Parameters:
 
+#### model_options:
 
-Create own Schema for creating models:
+Options to create model instance. All options are specified by model's schema.
 
-    .schema                                 Name of schema
-    .driver(db_config: Object)              Static method for initialize database driver. Add to Schema.fn returned driver   [optional]
+Below recommended options:
 
-    .fn                                     Alias of Schema.prototype
-    .fn.initialize(model_config: Object)    Create model instance by schema                                                  [optional]
-    .fn.compile()                           Return final model instance (this model can access by app.models)
+Option | Type | Description
+:------ | :---- | :-----------
+.name | String | Name of model
+.table | String | Name of table (for SQL databases: MySQL, PostgreSQL, etc)
+.collection | String | Name of collection (for NoSQL databases: mongodb, redis, etc)
+.columns | Object | Describe table or collection columns (example: `mongoose` options `columns`)
 
-    .fn.init()                              Alias of .fn.initialize()
+#### schema_options:
+
+Options for build model's schema.
+
+Option | Type | Description | Default
+:------ | :---- | :----------- | :------
+.db | String | Name of database (one of keys in `config.db`) | First in `config.db` or `virtual`
+.alias | String\|Array | Aliases of model (in `app.models`) | -
+
+### Create own Schema:
 
 Example:
 
@@ -49,7 +56,7 @@ Example:
         knex = require('knex');
 
     exports.schema = function(app, Schema) {
-        Schema.type = 'knex';
+        Schema.schema = 'knex';
         Schema.driver = function(db_config) {
             return knex(db_config);
         };
@@ -65,3 +72,20 @@ Example:
             return this;
         };
     };
+
+Description of field:
+
+Options | Description | Optional
+------- | ----------- | --------
+.schema | Name of schema
+.driver(Object db_config) | Static method for initializing of schema driver | true
+.fn | Alias of `Schema.prototype` | -
+.fn._driver | Results of `.driver()` method | -
+.fn.initialize(Object model_config) | Create model instance by schema | true
+.fn.compile() | Return final model instance (this model can access by `app.models`) | false
+
+Aliases:
+
+Options | Description
+------- | -----------
+.fn.init() | Alias of `.fn.initialize()`
