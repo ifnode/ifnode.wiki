@@ -1,13 +1,23 @@
-Components:
+### [[Docs|docs]] → [[API|docs/api]] → [[app|docs/api/app]] → app.Component
 
-    app.Component([options: Object])
+Returns components instance:
 
-Special module for application. Initialize after models and can use them
+    app.Component([Object options])
 
-Default options:
+Special module for application. Initialize after `models` and can used by them.
 
-    name: String                   Name of controller                                      [optional] By default: id
+### Parameters:
 
-Methods:
+Option | Type | Description | Optional | Default
+------ | ---- | ----------- | -------- | -------
+.name | String | Name of controller | true | id
 
-    .initialize(config: Object)    Function to initialize component (get config from ifnode config)
+### Methods:
+
+Option | Description
+------ | -----------
+.initialize(Object config) | Function to initialize component (get config from `config.components.name`)
+
+### Examples:
+
+Check creating of component [[here|docs/app/components]].
