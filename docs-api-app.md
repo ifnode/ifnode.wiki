@@ -1,3 +1,5 @@
+### [[Docs|docs]] → [[API|docs/api]] → [[app|docs/api/app]]
+
 ### Description:
 
 Instance of `ifnode` module:
