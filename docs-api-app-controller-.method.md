@@ -6,7 +6,7 @@ Argument | Description | Default
 :-------- | :----------- | :-------
 method | Name of method. Current available: get, post, put, patch, delete | -
 path | Next part of url. Check [here](http://expressjs.com/4x/api.html#router.METHOD). Instead of express's variant of set, cannot be regular expression | `/`
-options | Special options for route | Equal to [controller's options](/ilfroloff/ifnode/wiki/docs-api-app-controller#options)
+options | Special options for route | Equal to [controller's options](/ilfroloff/ifnode/wiki/docs-api-app-controller#options) omit `router`
 callback | Handler(s) of request
 
 "Syntax sugar" for `.method()`:
