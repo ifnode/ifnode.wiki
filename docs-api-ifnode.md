@@ -1,3 +1,5 @@
+### [[Docs|docs]] → [[API|docs/api]] → [[ifnode|docs/api/ifnode]]
+
 ### Description:
 
 Returns instance of `ifnode` by `options`:
