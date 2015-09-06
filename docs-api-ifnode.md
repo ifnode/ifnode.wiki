@@ -1,4 +1,4 @@
-### [[Docs|docs]] → [[API|docs/api]] → [[ifnode|docs/api/ifnode]]
+### [[Docs|docs]] → [[API|docs/api]] → ifnode
 
 ### Description:
 
