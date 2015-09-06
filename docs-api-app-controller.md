@@ -13,7 +13,7 @@ Option | Type | Description | Optional | Default
 root | String | Root path to request | true | `/path/to/controller/` related `${backend_folder}`
 name | String | Name of controller | true | `path/to/controller` related `${backend_folder}`
 router | Object | `express.Router` options. Check [here](http://expressjs.com/4x/api.html#router) | true | `{}`
-ajax | Undefined|Boolean | AJAX settings of controller's actions | true | undefined
+ajax | Undefined\|Boolean | AJAX settings of controller's actions | true | undefined
 
 
 ### Controller instance:
