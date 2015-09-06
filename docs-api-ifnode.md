@@ -9,10 +9,10 @@ Returns instance of `ifnode` by `options`:
 
 Option | Type | Description | Optional | Default
 :------ | :---- | :----------- | :------- | :-------
-[alias](#alias) | String | "Nice" name of application | true | Equal to `id`
+<a name="alias"></a>alias | String | "Nice" name of application | true | Equal to `id`
 project_folder | String | Full path to application root project folder | true | Equal to `process.argv[1]`
 environment | String | Name of application config (folder ${project_folder}/config) | true | -
-projectFolder | | Alias of option `.project_folder`
+[projectFolder](#alias) | | Alias of option `.project_folder`
 env | | Alias of option `.environment`
 
 ### Example:
