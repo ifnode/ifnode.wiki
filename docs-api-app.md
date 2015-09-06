@@ -30,18 +30,18 @@ Option | Description
 
 Option | Description
 ------ | -----------
-.load() | Load of application components (models, components and controllers)
-.run([Function callback]) | Run application server. Invoke .load() method if not invoked early
+<a name="load">.load()</a> | Load of application components (models, components and controllers)
+.run([Function callback]) | Run application server. Invoke `.load()` method if not invoked early
 .down([Function callback]) | Stop application server
-.extension(String name) | Get application's extension by name. More information about `extensions` [[here|docs/app/extensions]]
+<a name="extension">.extension(String name)</a> | Get application's extension by name. More information about `extensions` [[here|docs/app/extensions]]
 .register(String name\|Module module\|Array list) | Attach modules for `ifnode` application. Module must be added to `/node_modules` folder or extensions (own application independent modules). Example: `ifnode-auth`, `ifnode-mongoose`, etc
 
 Aliases:
 
 Option | Description
 ------ | -----------
-.ext() | Alias of `.extension()`
-.require() | Alias of `.extension()`
+[.ext()](#extension) | Alias of `.extension()`
+[.require()](#extension) | Alias of `.extension()`
 
 ### Examples:
 
