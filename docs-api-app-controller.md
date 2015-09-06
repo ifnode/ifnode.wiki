@@ -6,7 +6,7 @@ Returns controller instance:
 
 Controller can be extended by external plugins (example: `ifnode-auth`, `ifnode-permissions` etc)
 
-### Parameters:
+### <a name="options">Parameters:</a>
 
 Option | Type | Description | Optional | Default
 :------ | :---- | :----------- | :-------- | :-------
