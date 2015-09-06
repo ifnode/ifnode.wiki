@@ -23,5 +23,5 @@
     * [[app.Model|docs/api/app/model]]
     * [[app.Component|docs/api/app/component]]
     * [[app.Controller|docs/api/app/controller]]
-      * [[app.Controller|docs/api/app/controller/.method]]
+      * [[.method|docs/api/app/controller/.method]]
   * [[config|docs/api/config]]
