@@ -1,4 +1,4 @@
-### [[Docs|docs]] → [[API|docs/api]] → [[app|docs/api/app]]
+### [[Docs|docs]] → [[API|docs/api]] → app
 
 ### Description:
 
