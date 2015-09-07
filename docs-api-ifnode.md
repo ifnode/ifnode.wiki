@@ -5,7 +5,7 @@
 Returns instance of `ifnode` by `options`:
 
 ```javascript
-    [class Application] ifnode([Object options])
+[class Application] ifnode([Object options])
 ```
 
 ### Parameters:
@@ -21,9 +21,9 @@ Option | Type | Description | Optional | Default
 ### Example:
 
 ```javascript
-    var app = ifnode({
-            project_folder: __dirname,
-            alias: 'application',
-            env: 'dev'
-       });
+var app = ifnode({
+    project_folder: __dirname,
+    alias: 'application',
+    env: 'dev'
+});
 ```
