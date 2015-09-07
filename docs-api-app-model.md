@@ -2,7 +2,9 @@
 
 Returns `model` instance:
 
-    app.Model(Object model_options [, Object schema_options])
+```javascript
+app.Model(Object model_options [, Object schema_options])
+```
 
 All model's schemas must be added by plugins (like [`ifnode-mongoose`](/ifnode/mongoose)).
 
@@ -35,43 +37,50 @@ Option | Type | Description | Default
 
 Example:
 
-    own-schema.js
-    exports.schema = function(app, Schema) {
-        Schema.schema = 'name-of-schema';
-        Schema.driver = function(db_config) {
-            ...
-            return driver;
-        };
-
-        Schema.fn.initialize = function(model_config) { ... };
-        Schema.fn.compile = function() {
-            ...
-            return ifnode_model;
-        };
+```javascript
+// own-schema.js
+exports.schema = function(app, Schema) {
+    Schema.schema = 'name-of-schema';
+    Schema.driver = function(db_config) {
+        // driver initaialize
+        return driver;
     };
 
+    Schema.fn.initialize = function(model_config) {
+        // model instance initialize
+    };
+    Schema.fn.compile = function() {
+        // returns model instance which accessed by app.models[name]
+        return model;
+    };
+};
+```
 
-    knex.js
-    var _ = require('lodash'),
-        knex = require('knex');
+Real schema `ifnode-knex.js`:
 
-    exports.schema = function(app, Schema) {
-        Schema.schema = 'knex';
-        Schema.driver = function(db_config) {
-            return knex(db_config);
-        };
+```javascript
+// knex.js
+var knex = require('knex');
 
-        Schema.fn.initialize = function(model_config) {
-            this.table = model_config.table;
-            this.driver = this._driver;
-            this.all = function() {
-                return this.driver(this.table);
-            };
-        };
-        Schema.fn.compile = function() {
-            return this;
+exports.schema = function(app, KnexSchema) {
+    KnexSchema.schema = 'knex';
+    KnexSchema.driver = function(db_config) {
+        return knex(db_config);
+    };
+
+    KnexSchema.fn.initialize = function(model_config) {
+        this.table = model_config.table;
+        this.driver = this._driver;
+        
+        this.all = function() {
+            return this.driver(this.table);
         };
     };
+    KnexSchema.fn.compile = function() {
+        return this;
+    };
+};
+```
 
 Description of field:
 
