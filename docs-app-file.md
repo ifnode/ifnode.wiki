@@ -1,4 +1,4 @@
-#### [[Docs|docs]] → [[Build Application|docs/build]] → app.js
+#### [[Docs|docs]] → [[Application Items|docs/app]] → app.js
 
 ## app.js
 
