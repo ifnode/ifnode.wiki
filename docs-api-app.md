@@ -4,7 +4,9 @@
 
 Instance of `ifnode` module:
 
-    app = ifnode(options);
+```javascript
+app = ifnode(options);
+```
 
 ### Constants:
 
@@ -47,7 +49,9 @@ Option | Description
 
 ### Examples:
 
-    var ifnode = require('ifnode'),
-        app = ifnode();
+```javascript
+var ifnode = require('ifnode'),
+    app = ifnode();
 
-    app.register('ifnode-auth');
+app.register('ifnode-auth');
+```
