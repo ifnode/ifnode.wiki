@@ -2,40 +2,42 @@
 
 This is default `ifnode` config:
 
-    module.exports = {
-        environment: 'local',
-        site: {
-            local: {
-                host: 'localhost',
-                port: 8080
-            },
-            global: {
-                host: 'localhost',
-                port: 8080
-            }
+```javascript
+module.exports = {
+    environment: 'local',
+    site: {
+        local: {
+            host: 'localhost',
+            port: 8080
         },
-        
-        application: {
-            express: {
-                'env': 'local',
-                'view engine': 'jade',
-                'x-powered-by': false
-            },
-            folders: {
-                extensions:  '/path/to/project/protected/extensions/',
-                components:  '/path/to/project/protected/components/',
-                views:       '/path/to/project/protected/views/',
-                controllers: '/path/to/project/protected/controllers/',
-                models:      '/path/to/project/protected/models/'
-            }
+        global: {
+            host: 'localhost',
+            port: 8080
+        }
+    },
+
+    application: {
+        express: {
+            'env': 'local',
+            'view engine': 'jade',
+            'x-powered-by': false
         },
-        
-        db: {
-            virtual: {
-                schema: 'virtual'
-            }
+        folders: {
+            extensions:  '/path/to/project/protected/extensions/',
+            components:  '/path/to/project/protected/components/',
+            views:       '/path/to/project/protected/views/',
+            controllers: '/path/to/project/protected/controllers/',
+            models:      '/path/to/project/protected/models/'
+        }
+    },
+
+    db: {
+        virtual: {
+            schema: 'virtual'
         }
     }
+}
+```
 
 Properties can be extended or changed. Also can add own properties.
 
@@ -45,30 +47,32 @@ Properties can be extended or changed. Also can add own properties.
 Is special property where set application urls: `local` and `global`.
 Both build to special object with property `origin` and method `url`. Example:
 
-    // config/dev.js
-    site: {
-        local: {
-            port: 1010
-        },
-        global: {
-            host: 'nicedomainname.io'
-        },
-        ssl: {
-            key: 'ssl/key.pem',
+```javascript
+// config/dev.js
+site: {
+    local: {
+        port: 1010
+    },
+    global: {
+        host: 'nicedomainname.io'
+    },
+    ssl: {
+        key: 'ssl/key.pem',
             cert: 'ssl/cert.pem'
-        }
     }
-    
-    // app.js
-    var app = ifnode({
-            env: 'dev'
-        }),
-        site = app.config.site;
+}
 
-    site.local.origin;      // https://localhost:1010
-    site.local.url('/u/1'); // https://localhost:1010/u/1
-    site.global.origin;     // https://nicedomainname.io
-    site.global.url('u/2'); // https://nicedomainname.io/u/2
+// app.js
+var app = ifnode({
+        env: 'dev'
+    }),
+    site = app.config.site;
+
+site.local.origin;      // https://localhost:1010
+site.local.url('/u/1'); // https://localhost:1010/u/1
+site.global.origin;     // https://nicedomainname.io
+site.global.url('u/2'); // https://nicedomainname.io/u/2
+```
     
 ### application
 Application field contains settings for express.js core (list check [here](http://expressjs.com/4x/api.html#app.set)), path to application components folders and [[middleware|docs/app/config/middleware]].
@@ -76,10 +80,12 @@ Application field contains settings for express.js core (list check [here](http:
 ### components
 Any config has special property `components`, where set data for components. For example [ifnode-auth]():
 
-    {
-        components: {
-            auth: {
-                userFieldId: 'email'
-            }
+```javascript
+{
+    components: {
+        auth: {
+            userFieldId: 'email'
         }
     }
+}
+```
