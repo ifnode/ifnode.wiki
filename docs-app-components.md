@@ -8,46 +8,47 @@ Create `thumbnail-generator` component with configured image options.
 
 Creating config file with component options:
 
-    // config/local.js
-    
-    module.exports = {
-        components: {
-            thumbnailer: {
-                width: 120,
-                height: 100
-            }
+```javascript
+// config/local.js    
+module.exports = {
+    components: {
+        thumbnailer: {
+            width: 120,
+            height: 100
         }
-    };
+    }
+};
+```
 
 Creating thumbnailer component:
 
-    // components/thumbnailer.js
-    
-    var app = require('ifnode')(),
-        thumbnailer = app.Component({
-            name: 'thumbnailer'
-        });
-        
-    thumbnailer.generate = function(url, callback) {
-        make_thumbnail(url, {
-            width: this.width,
-            height: this.height
-        }, callback);
-    };
+```javascript
+// components/thumbnailer.js    
+var app = require('ifnode')(),
+    thumbnailer = app.Component({
+        name: 'thumbnailer'
+    });
+
+thumbnailer.generate = function(url, callback) {
+    make_thumbnail(url, {
+        width: this.width,
+        height: this.height
+    }, callback);
+};
+```
 
 Application file:
 
-    // app.js
-    
-    var ifnode = require('ifnode'),
-        app = ifnode({
-            env: 'local'
-        });
-    
-    // load all components and initialize them
-    app.load();
-    
-    app.thumbnailer.generate('https://google.com', function(thumbnailer_path) {
-        // 
+```javascript
+// app.js    
+var ifnode = require('ifnode'),
+    app = ifnode({
+        env: 'local'
     });
-    
+
+// load all components and initialize them
+app.load();
+app.thumbnailer.generate('https://google.com', function(thumbnailer_path) {
+    // do something
+});
+```
