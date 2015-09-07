@@ -8,7 +8,7 @@
     * [[component|docs/build/plugins/component]]
     * [[controller|docs/build/plugins/controller]]
     * [[schema|docs/build/plugins/schema]]
-* [[Application items|docs/app]]
+* [[Application Items|docs/app]]
   * [[app.js file|docs/app/file]]
   * [[Config|docs/app/config]]
     * [[Default config|docs/app/config/default]]
