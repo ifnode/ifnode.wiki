@@ -8,7 +8,7 @@
     * [[component|docs/build/plugins/component]]
     * [[controller|docs/build/plugins/controller]]
     * [[schema|docs/build/plugins/schema]]
-* [[ifnode Application Items|docs/app]]
+* [[Application items|docs/app]]
   * [[app.js file|docs/app/file]]
   * [[Config|docs/app/config]]
     * [[Default config|docs/app/config/default]]
