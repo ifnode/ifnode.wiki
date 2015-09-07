@@ -107,6 +107,44 @@ Raw:
 
 #### middleware:
 
+Option | Type | Description | Default
+:------ | :----- | :----------- | :-------
+`middleware` | Object | Definition of middleware modules external (examples: `connect-multiparty`, `cookie-parser`, etc) or own
+
+More information about `ifnode` middleware read [[here|docs/app/config/middleware]].
+
+Below specialized `ifnode` middleware:
+
+###### middleware.body:
+
+Option | Type | Description
+:------ | :----- | :-----------
+`middleware.body` | Object | Build on `body-parser` node module
+`middleware.body[${parser}] | Object | `${parser}` - name of parser, `options` - hash of `${parser}` options. Check [here](https://github.com/expressjs/body-parser)
+
+Example:
+
+```javascript
+{
+    'body': {
+        'text': {},
+        'urlencoded': {
+            extended: true
+        },
+        'json': {
+            limit: '500kb'
+        }
+    }
+}
+```
+
+###### middleware.statics:
+
+Option | Type | Description
+:------ | :----- | :-----------
+`middleware.statics` | Object | Build on `serve-statics` node module. Has three variant of initialize static files
+`middleware.statics[options]` | String\|Object\|Array | Check options [here](https://github.com/expressjs/serve-static)
+
 Raw:
 
     middleware:                             External middleware modules (examples: connect-multiparty, cookie-parser etc)
@@ -125,20 +163,18 @@ Raw:
                     { path2: options },
                     ...
 
+#### db:
+
+Raw:
+
     db:                                     Initialize options of databases (models schemas)
         name_of_db:                         Name of database connect
             schema: name of schema          Schema name (for choose of schema)
             config: schema config           Config of database connection
 
+#### components:
+
+Raw:
+
     components:                             Initialize options for components of ifnode
         name_of_component: options
-
-Example:
-
-```javascript
-    module.exports = {
-        site: {
-            port: 1010
-        }
-    };
-```
