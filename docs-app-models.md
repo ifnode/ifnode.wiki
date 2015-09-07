@@ -8,40 +8,42 @@ Create `mongodb` model using `ifnode-mongoose` - middleware between `mongoose` m
 
 Creating config file with database options:
 
-    // config/local.js
-    
-    module.exports = {
-        db: {
-            mongo: {
-                schema: 'mongoose',
-                config: {
-                    database: 'library',
-                    host: 'localhost'
-                }
+```javascript
+// config/local.js    
+module.exports = {
+    db: {
+        mongo: {
+            schema: 'mongoose',
+            config: {
+                database: 'library',
+                host: 'localhost'
             }
         }
-    };
+    }
+};
+```
 
 Creating books model:
 
-    // models/books.js
-    
-    var app = require('ifnode')(),
-        books = app.Model({
-            collection: 'books'
-        });
+```javascript
+// models/books.js    
+var app = require('ifnode')(),
+    books = app.Model({
+        collection: 'books'
+    });
+```
 
 Application file:
 
-    // app.js
-    
-    var ifnode = require('ifnode'),
-        app = ifnode({
-            env: 'local'
-        });
-    
-    // load all models and initialize them
-    app.load();
-    
-    app.models.books.findOne(); // return instance of mongoose.Model
-    
+```javascript
+// app.js    
+var ifnode = require('ifnode'),
+    app = ifnode({
+        env: 'local'
+    });
+
+// load all models and initialize them
+app.load();
+
+app.models.books.findOne(); // return instance of mongoose.Model
+```
