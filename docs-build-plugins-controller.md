@@ -28,7 +28,7 @@ Plugin file:
                   request.connection.socket.remoteAddress;
             
             response.forbidden_ip_address = function() {
-                this.status(401).send('Access denied for user's ip');
+                this.status(401).send("Access denied for user's ip");
             };
         });
         
