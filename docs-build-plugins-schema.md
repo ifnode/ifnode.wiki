@@ -8,8 +8,8 @@ Below example of simple plugin `memorystore` for store data in RAM:
 
 Plugin file:
 
-    // extensions/memorystore.js
-    
+```javascript
+    // extensions/memorystore.js    
     var util = require('util');
     
     exports.schema = function(app, MemoryStore) {
@@ -58,11 +58,12 @@ Plugin file:
             });
         };
     };
-    
+```
+
 Model file:
 
-    // models/users.js
-    
+```javascript
+    // models/users.js    
     var app = require('ifnode')(),
         users_model = app.Model({
             name: 'users'
@@ -71,11 +72,12 @@ Model file:
     users_model.get_all = function() {
         return this.to_array();
     };
-    
+```
+
 Application file:
 
-    // app.js
-    
+```javascript
+    // app.js    
     var ifnode = require('ifnode'),
         app = ifnode();
     
@@ -84,7 +86,8 @@ Application file:
     
     app.models.users.set(1, { id: 1, name: 'ilfroloff' });
     app.models.users.get_all(); // [{ id: 1, name: 'ilfroloff' }]
-    
+```
+
 ## Real examples
 * **[ifnode-virtual](https://github.com/ilfroloff/ifnode/blob/master/plugins/ifnode-virtual/index.js)**
 * **[ifnode-mongoose](https://github.com/ifnode/mongoose)**
