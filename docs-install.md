@@ -18,5 +18,5 @@ Type simple command:
 Also you can build application using base ifnode application template:
 
     git clone https://github.com/...
-    cd infode-boilerplate
+    cd ifnode-boilerplate
     npm install
