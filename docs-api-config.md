@@ -59,31 +59,35 @@ ifnode options:
     components:                             Initialize options for components of ifnode
         name_of_component: options
 
-Example 1:
+Example 1 (`javascript`):
 
+```javascript
     module.exports = {
         site: {
             port: 1010
         }
     };
+```
 
-Example 2:
+Example 2 (`coffeescript`):
 
-    // config/dev.js
-    site:
-        local:
-            port: 1010
-        global:
-            host: 'nicedomainname.io'
-        ssl:
-            key: 'ssl/key.pem',
-            cert: 'ssl/cert.pem'
+```coffeescript
+# config/dev.js
+site:
+    local:
+        port: 1010
+global:
+    host: 'nicedomainname.io'
+ssl:
+    key: 'ssl/key.pem'
+    cert: 'ssl/cert.pem'
 
-    // app.js
-    var app = ifnode({ env: 'dev' }),
-        site = app.config.site;
+# app.js
+app = ifnode( env: 'dev' )
+site = app.config.site;
 
-    site.local.origin // https://localhost:1010
-    site.local.url('/u/1') // https://localhost:1010/u/1
-    site.global.origin // https://nicedomainname.io
-    site.global.url('u/1') // https://nicedomainname.io/u/1
+site.local.origin # https://localhost:1010
+site.local.url '/u/1' # https://localhost:1010/u/1
+site.global.origin # https://nicedomainname.io
+site.global.url 'u/1' # https://nicedomainname.io/u/1
+```
