@@ -2,7 +2,9 @@
 
 Returns components instance:
 
-    app.Component([Object options])
+```javascript
+app.Component([Object options])
+```
 
 Special module for application. Initialize after `models` and can used by them.
 
