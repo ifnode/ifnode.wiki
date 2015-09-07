@@ -1,3 +1,5 @@
+#### [[Docs|docs]] → [[Build Application|docs/build]] → app.js
+
 ## app.js
 
 The simplest web-server:
