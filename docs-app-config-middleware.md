@@ -20,56 +20,61 @@ Order of middleware load is `natural` (first key - first load, second key - seco
 ### by object
 For middleware where options is one object. For example, *[connect-multiparty](https://www.npmjs.com/package/connect-multiparty)*:
 
-    {
-        application: {
-            middleware: {
-                'connect-multiparty': {
-                    maxFilesSize: 10 * 1024 * 1024 // '10mb'
-                }
+```javascript
+{
+    application: {
+        middleware: {
+            'connect-multiparty': {
+                maxFilesSize: 10 * 1024 * 1024 // '10mb'
             }
         }
     }
+}
+```
     
 ### by array
 For middleware where options is several agruments. For example, *[serve-static](https://www.npmjs.com/package/serve-static)*:
 
-    {
-        application: {
-            middleware: {
-                'serve-static': ['public/', { extensions: ['js', 'css'] }]
-            }
+```javascript
+{
+    application: {
+        middleware: {
+            'serve-static': ['public/', { extensions: ['js', 'css'] }]
         }
     }
+}
+```
     
 ### by function
 "Raw" set of middleware. Possibility to create own middleware or attach any external middleware:
 
-    var session = require('express-session'),
-        connect_mongo = require('connect-mongo')(session);
-    
-    {
-        application: {
-            middleware: {
-                'own-middleware': function(app, express) {
-                    app.use(function(request, response, next) {
-                        // do something
-                        next();
-                    });
-                },
-                'attach-session': function(app) {
-                    app.use(session({
-                        resave: false,
-                        saveUninitialized: true,
-                        cookie: {},
+```javascript
+var session = require('express-session'),
+    connect_mongo = require('connect-mongo')(session);
 
-                        store: new connect_mongo({
-                            db: 'database',
-                            host: 'localhost',
-                            port: 27017
-                        })
-                    }));
-                },
-            }
+{
+    application: {
+        middleware: {
+            'own-middleware': function(app, express) {
+                app.use(function(request, response, next) {
+                    // do something
+                    next();
+                });
+            },
+            'attach-session': function(app) {
+                app.use(session({
+                    resave: false,
+                    saveUninitialized: true,
+                    cookie: {},
+
+                    store: new connect_mongo({
+                        db: 'database',
+                        host: 'localhost',
+                        port: 27017
+                    })
+                }));
+            },
         }
     }
-    
+}
+```
