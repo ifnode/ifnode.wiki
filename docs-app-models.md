@@ -44,6 +44,5 @@ var ifnode = require('ifnode'),
 
 // load all models and initialize them
 app.load();
-
 app.models.books.findOne(); // return instance of mongoose.Model
 ```
