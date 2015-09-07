@@ -3,10 +3,10 @@
 The simplest web-server:
 
 ```javascript
-    var ifnode = require('ifnode'),
-        app = ifnode();
-    
-    app.run();
+var ifnode = require('ifnode'),
+    app = ifnode();
+
+app.run();
 ```
 
 `app.js` is main file for create new application for `ifnode`. Here creates application instance.
@@ -14,13 +14,13 @@ The simplest web-server:
 Example of creating application with options:
 
 ```javascript
-    var ifnode = require('ifnode'),
-        app = ifnode({
-            project_folder: __dirname,
-            env: 'local'
-        });
-    
-    app.run();
+var ifnode = require('ifnode'),
+    app = ifnode({
+        project_folder: __dirname,
+        env: 'local'
+    });
+
+app.run();
 ```
 
 *Note: Options for ifnode can find [here](/api/ifnode#options)*
