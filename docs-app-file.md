@@ -23,4 +23,4 @@ var ifnode = require('ifnode'),
 app.run();
 ```
 
-*Note: Options for ifnode can find [here](/api/ifnode#options)*
+*Note: Options for ifnode can find [[here|docs/api/ifnode]]*
