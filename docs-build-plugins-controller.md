@@ -6,6 +6,7 @@ Below example of simple plugin `ip-filter` for filter access by user ip.
 
 Plugin file:
 
+```javascript
     // extensions/ip-filter
     module.exports.controller = function(app, Controller) {
         // check needed controller plugin options
@@ -57,9 +58,11 @@ Plugin file:
             },
         );
     };
-    
+```
+
 Controller file:
 
+```javascript
     // controllers/!.js
     var app = require('ifnode')(),
         main_controller = app.Controller({
@@ -72,7 +75,8 @@ Controller file:
     main_controller.use(function(request, response) {
         response.send('use handler');
     });
-    
+```
+
 Test case:
 
     curl localhost:8080 -H x-forwarded-for=127.0.0.1 # status 401, Access denied for user's ip
