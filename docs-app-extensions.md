@@ -7,18 +7,19 @@ Have same rules of initializing and usage as node module. Plug in by application
 
 Simple extension file:
 
-    // extensions/error-throw.js
-    
-    module.exports.error = function(error_message) {
-        throw new Error(error_message);
-    };
+```javascript
+// extensions/error-throw.js    
+module.exports.error = function(error_message) {
+    throw new Error(error_message);
+};
+```
     
 Application file:
 
-    // app.js
-    
-    var ifnode = require('ifnode'),
-        app = ifnode();
-    
-    app.ext('error-throw').error('boom') // throw error
-    
+```javascript
+// app.js    
+var ifnode = require('ifnode'),
+    app = ifnode();
+
+app.ext('error-throw').error('boom') // throw error
+```
