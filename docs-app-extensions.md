@@ -8,10 +8,21 @@ Have same rules of initializing and usage as node module. Plug in by application
 Simple extension file:
 
 ```javascript
-// extensions/error-throw.js    
-module.exports.error = function(error_message) {
-    throw new Error(error_message);
+// extensions/error/index.js
+module.exports.err = require('./err');
+module.exports.throw = require('./throw');
+
+// extensions/error/throw.js
+var err = require('./err');
+
+module.exports = function(error_message) {
+    throw err(error_message);
 };
+// extensions/error/err.js
+module.exports = function(error_message) {
+    return new Error(error_message);
+};
+
 ```
     
 Application file:
@@ -21,5 +32,6 @@ Application file:
 var ifnode = require('ifnode'),
     app = ifnode();
 
-app.ext('error-throw').error('boom') // throw error
+app.ext('error-throw').throw('boom') // throw error boom
+app.ext('error-throw/err')('boom') // returns Error instance boom
 ```
