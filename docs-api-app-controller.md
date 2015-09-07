@@ -2,7 +2,9 @@
 
 Returns controller instance:
 
-    app.Controller([Object options])
+```javascript
+app.Controller([Object options])
+```
 
 Controller can be extended by external plugins (example: `ifnode-auth`, `ifnode-permissions` etc)
 
@@ -77,19 +79,24 @@ Controller's filename `!.js` and `~.js` are special. Those filenames not partici
 
 Example:
 
-    /protected/controllers/api/v1/!.js
-    var controller = app.Controller();
-    controller.name // api/v1
-    controller.root // /api/v1/
+```javascript
+// /protected/controllers/api/v1/!.js
+var controller = app.Controller();
+controller.name // api/v1
+controller.root // /api/v1/
 
-    /protected/controllers/api/v1/user.js
-    var controller = app.Controller({ root: '/user' );
-    controller.name // api/v1/user
-    controller.root // /user
+// /protected/controllers/api/v1/user.js
+var controller = app.Controller({
+    root: '/user'
+});
+controller.name // api/v1/user
+controller.root // /user
+```
 
+Static methods (use for creating controller's plugin):
 
-Static methods (use for creating controller`s plugins):
-
-    .process_config              Add handler for controller`s config
-    .populate                    Add route middleware for populate arguments own options
-    .middleware                  Add route middleware for process request
+Option | Description
+------ | -----------
+.process_config(...Function processor\|Array processors) | Add handler for controller`s config
+.populate(...Function populator\|Array populators) | Add route middleware for populate arguments own options
+.middleware(...Function middleware\|Array middleware) | Add route middleware for process request
