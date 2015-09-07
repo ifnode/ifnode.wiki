@@ -1,9 +1,24 @@
 Config:
 
-    Description                  json object with all application options. Can contain any options (same of options parse by ifnode)
-    Path to config`s folder      ${project_folder}/config
+json object with all application options. Can contain any options (same of options specialized for `ifnode`).
+
+Path to config's folder `${project_folder}/config`
 
 ifnode options:
+
+Option | Type | Description | Default
+:------ | :----- | :----------- | :-------
+`site:` | Object | Description of site url | -
+`site.local:` | Object | Local url (use for start server) | `{ host: 'localhost', port: 8080 }`
+`site.local.host:` | String\|Undefined | Host for creating server | `'localhost'`
+`site.local.port:` | Number\|Undefined | Port for creating server | `8080`
+`site.global:` | Object | Global url ("nice" domain of site) | `{ host: 'localhost' }`
+`site.global.host:` | String\|Undefined | Host of "nice" domain | `'localhost'`
+`site.global.port:` | Number\|Undefined | Port of "nice" domain | `undefined`
+`site.ssl:` | Object\|Undefined | SSL support. Check [here](https://nodejs.org/api/https.html#https_https_createserver_options_requestlistener) | `undefined`
+`site.ssl.key:` | String\|Undefined | Full or relative (at `${project_folder}`) path to `key.pem`  (just path, not need read as file) | `undefined`
+`site.ssl.cert:` | String\|Undefined | Full or relative (at `${project_folder}`) path to `cert.pem` (just path, not need read as file) | `undefined`
+`site.ssl.pfx:` | String\|Undefined | Full or relative (at `${project_folder}`) path to `pfx.pem` (just path, not need read as file) | `undefined`
 
     site:                         Description of site url
         local:                    Local url (use for start server)
@@ -12,7 +27,7 @@ ifnode options:
         global:                   Global url ("nice" domain of site)
             host:                 [optional] By default: localhost
             port:                 [optional] By default: null
-        ssl:                      SSL support (check https://nodejs.org/api/https.html#https_https_createserver_options_requestlistener)
+        ssl:                      SSL support. Check here - https://nodejs.org/api/https.html#https_https_createserver_options_requestlistener
             key:                  Full or relative (at project_folder) path to key.pem  (just path, not need read as file)
             cert:                 Full or relative (at project_folder) path to cert.pem (just path, not need read as file)
             pfx:                  Full or relative (at project_folder) path to pfx.pem  (just path, not need read as file)
