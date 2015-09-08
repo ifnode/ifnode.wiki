@@ -1,5 +1,3 @@
-### [[Docs|docs]] → [[Build Application|docs/build]] → Structure
-
 ## Application structure
 `ifnode` propose next application structure:
 
