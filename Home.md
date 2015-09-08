@@ -16,7 +16,7 @@
   * [[Ideology|docs/intro/ideology]]
 * [[Install|docs/install]]
 * [[Application Items|docs/app]]
-  * [[Structure|docs/build/structure]]
+  * [[Structure|docs/app/structure]]
   * [[app.js|docs/app/file]]
   * [[Config|docs/app/config]]
     * [[Default config|docs/app/config/default]]
