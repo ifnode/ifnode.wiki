@@ -15,7 +15,6 @@ Hello everyone! Go to **[[ifnode|Create you awesome application]]** introduction
 #### Docs:
 
 * [[Introduction|docs/intro]]
-  * [[Common|docs/intro/common]]
   * [[Ideology|docs/intro/ideology]]
 * [[Install|docs/install]]
 * [[Build Application|docs/build]]
