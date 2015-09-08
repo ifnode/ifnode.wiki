@@ -38,11 +38,13 @@
         awesome = ifnode({
             name: 'Awesome Application',
             alias: 'awesome'
-         });
-
-    awesome.run();
+        });
+    
+    awesome.run(function() {
+        console.log("I'm running! Check http://localhost:8080");
+    });
     ```
 
-5. You have working application!
+5. Go to [http://localhost:8080](http://localhost:8080) - and you see working application!
 
-6. Check [[docs|Home]] to know more possibilities.
+6. Check [[docs|Home]] to know more possibilities of `ifnode`.
