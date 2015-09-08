@@ -10,8 +10,6 @@
     
     Best MVC framework for node.js :^)
 
-Hello everyone! Go to **[[ifnode|Create you awesome application]]** introduction!
-
 #### Docs:
 
 * [[Introduction|docs/intro]]
