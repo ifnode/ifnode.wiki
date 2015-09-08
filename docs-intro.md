@@ -1,7 +1,7 @@
 1. Create folder for you awesome application:
 
     MacOS / Linux:
-    ```bash
+    ```
     mkdir awesome_application
     cd awesome_application
     ```
@@ -9,7 +9,7 @@
 2. Make `package.json` file:
 
     2.1 Type command:
-    ```bash
+    ```
     npm init
     ```
 
@@ -27,7 +27,7 @@
     ```
 
 3. Install `ifnode`:
-    ```bash
+    ```
     npm install ifnode --save
     ```
 
