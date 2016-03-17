@@ -1,6 +1,6 @@
 ### Config:
 
-Config is `json` object with all application options. Can contain any and same of options specialized for `ifnode`.
+Config is `js` or `json` object with all application options. Can contain any and same of options specialized for `ifnode`.
 
 Path to config's folder `${project_folder}/config`
 
