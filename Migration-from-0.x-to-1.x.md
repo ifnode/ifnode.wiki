@@ -1,5 +1,3 @@
-## Migration from 0.x version to 1.x
-
 ### Added `app.register` and plugins system
 Starts from version `1.x` from `ifnode` core removed all external modules: databases drivers (as `mongoose`, `knex`), authenticate module, etc.
 
