@@ -120,7 +120,7 @@ Below specialized `ifnode` middleware:
 Option | Type | Description
 :------ | :----- | :-----------
 `middleware.body` | Object | Build on `body-parser` node module
-`middleware.body[${parser}] | Object | `${parser}` - name of parser, `options` - hash of `${parser}` options. Check [here](https://github.com/expressjs/body-parser)
+`middleware.body[${parser}]` | Object | `${parser}` - name of parser, `options` - hash of `${parser}` options. Check [here](https://github.com/expressjs/body-parser)
 
 Example:
 
