@@ -8,5 +8,5 @@
   * **[[models|docs/app/models]]**
   * **[[components|docs/app/components]]**
   * **[[controllers|docs/app/controllers]]**
-* `ifnode` have a **[[plugins system|docs/app/plugins]]
+* `ifnode` have a **[[plugins system|docs/app/plugins]]**
 * `ifnode` use **[Service Locator Pattern](https://en.wikipedia.org/wiki/Service_locator_pattern)**
