@@ -10,4 +10,39 @@ Like was **[[said before|docs/intro/ideology]]**, `ifnode` contains four build i
 
 Each item have specific role for building `ifnode` application. Simple hierarchy of each application elements:
 
-![Application items hierarchy](https://www.dropbox.com/s/w5eyf4a3mnkmq7n/hierarchy.png)
+![Application items hierarchy](https://github.com/ilfroloff/ilfroloff.github.io/blob/master/hierarchy.png)
+
+Like presented in picture, each item have specified and direct role in `ifnode` application. Let's check each part closer.
+
+### node_modules
+
+`node_modules` is a fundamental part of each application. `npm` have a large amount of great and not modules
+
+### extensions (Helpers Layer)
+
+Frequently developing application requires some specified module which cannot find in `npm`. Extensions are the internal application modules. It can be helper's functions, internal logging system, etc. `ifnode`'s extension can to extend some `npm` module and to increase possiblities.
+Also extensions using in `ifnode`'s **[[plugins system|docs/app/plugins]]**, because each `ifnode`'s plugin is extension (or `npm` module) in general.
+
+Notes:
+* extension can accessed other extension
+
+### models (Data Access Layer)
+
+Most problems requires processing data. Data can be from database or by services, and application must have access point to get or change this data. `ifnode`'s models part is it.
+Each model build on `schema` - point to get and work with data. Each `schema` is `npm` module or extension, because `schema` cannot be related of developing application. Frequently `schema` is a middleware between `ifnode`'s models system and external data access library (for example, **[ifnode-mongoose](https://www.npmjs.com/package/ifnode-mongoose)**).
+
+Notes:
+* model cannot accessed other model
+
+### components (Business Layer)
+
+Business Layer means that "how application must work with data" or "one part of application must to influence to other part". In general, component have access to several models and can to relate all this models with one functionality part.
+For example, you want to create component which generate excel file from some database's table data - it must be implemented in components application part.
+
+Notes:
+* component can access to other component
+
+### controllers (Requests Layer)
+
+Controllers system of `ifnode` build on `express` `npm` module and extends it possibilities. Each controller is a independent route point with specified behavior. Behavior describes by plugins. For example you want to add possibility to prevent access to some IP's.
+Controller inherits `express.Router` and have most of `Router` class methods.
