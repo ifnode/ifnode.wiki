@@ -36,8 +36,14 @@ Notes:
 
 ### components (Business Layer)
 
-Business Layer means that "how application must work with data" or "how one part of application must to influence to other part". In general, component have access to several models and can to relate all this models with one functionality part.
-For example, you want to create component which generate excel file from some database's table data - it must be implemented in components application part.
+Business Layer resolves two problems:
+
+1. How application must work with models data
+2. How one part of application must to influence to other part
+
+In general, component have access to such models and relate those models with one functionality part. Also, component can be used for creating independent module from other application parts, but dependent of current application environment configuration.
+
+Example of component usage: developer wants to create component which generate excel file from some database's table data - it must be implemented in `ifnode` components application part.
 
 Notes:
 * component can accessed other component
