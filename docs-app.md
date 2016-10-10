@@ -41,7 +41,7 @@ Business Layer resolves two problems:
 1. How application must work with models data
 2. How one part of application must to influence to other part
 
-In general, component have access to such models and relate those models with one functionality part. Also, component can be used for creating independent module from other application parts, but dependent of current application environment configuration.
+In general, component have access to such models and relates those models to one functionality part. Also, component can be used for creating independent module from other application parts, but dependent of current application environment configuration.
 
 Example of component usage: developer wants to create component which generate excel file from some database's table data - it must be implemented in `ifnode` components application part.
 
