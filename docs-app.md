@@ -40,7 +40,7 @@ Business Layer means that "how application must work with data" or "one part of 
 For example, you want to create component which generate excel file from some database's table data - it must be implemented in components application part.
 
 Notes:
-* component can access to other component
+* component can accessed other component
 
 ### controllers (Requests Layer)
 
