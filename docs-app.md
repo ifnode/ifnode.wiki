@@ -20,12 +20,14 @@ Like presented in picture, each item have specified and direct role in `ifnode` 
 
 ### extensions (Helpers Layer)
 
-Frequently developing application requires some specified module which cannot find in `npm`. Extensions are the internal application modules. It can be helper's functions, internal logging system, etc. `ifnode`'s extension can to extend some `npm` module and to increase possiblities.
+Frequently developing application requires some specified module which cannot find in `npm`. Extensions are the internal application modules. It can be helper's functions, internal logging system, etc. `ifnode`'s extension can to extend some `npm` module and to increase possibilities.
 
 Also extensions using in `ifnode`'s **[[plugins system|docs/app/plugins]]**, because each `ifnode`'s plugin is extension (or `npm` module) in general.
 
 Notes:
 * extension can accessed other extension
+
+_P.S. One of "native" `npm` variant of creating own modules describes **[here](https://blog.risingstack.com/nodejs-at-scale-npm-best-practices/#9developingpackages)**._
 
 ### models (Data Access Layer)
 
