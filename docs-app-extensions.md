@@ -1,7 +1,7 @@
 ## Extensions
-Extensions is similar to `node_modules`. Can creating special and independent modules for application.
+When application requires special and independent from system module it is Extension. Extensions is similar to `npm` module. Those loading have [same rules of initializing](https://nodejs.org/api/modules.html#modules_all_together) and usage as `npm` modules.
 
-Have same rules of initializing and usage as node module. Plug in by application instance method `app.require` (or `app.ext` and `app.extension`)
+Extension loads by application's instance method `app.extension` (or alias `app.ext`)
 
 ### Example
 
